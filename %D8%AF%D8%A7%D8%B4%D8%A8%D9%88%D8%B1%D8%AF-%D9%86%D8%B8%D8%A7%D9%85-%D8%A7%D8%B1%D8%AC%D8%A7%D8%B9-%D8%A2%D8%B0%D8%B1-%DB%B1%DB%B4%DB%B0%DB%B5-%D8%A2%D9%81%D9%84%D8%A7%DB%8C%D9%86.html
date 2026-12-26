@@ -1,0 +1,648 @@
+<!-- نسخه آفلاین مستقل؛ بدون وابستگی به اینترنت یا کتابخانه خارجی -->
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>داشبورد مدیریتی نظام ارجاع | اردستان | آذر ۱۴۰۵</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#172b4d;--muted:#68778d;--line:#e3eaf3;--blue:#2563eb;--teal:#0f9d91;--purple:#7c3aed;--orange:#e58a22;--red:#dc4c64;--green:#16a34a;--shadow:0 8px 24px rgba(25,47,89,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif;font-size:14px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.sidebar{background:#102345;color:#eaf1ff;padding:24px 15px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 9px 24px;border-bottom:1px solid #ffffff20}
+.brandicon{background:linear-gradient(135deg,#24b6a8,#2563eb);border-radius:14px;width:44px;height:44px;display:grid;place-items:center;font-size:22px}
+.brand h1{font-size:15px;line-height:1.8;margin:0}.brand small{display:block;color:#aebed9;font-size:11px}
+.navlabel{color:#93a8c9;font-size:11px;margin:23px 10px 9px}
+.nav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#d6e2f6;padding:10px 12px;border-radius:10px;margin:3px 0;font-size:12px}
+.nav a:hover,.nav a.active{background:#ffffff17;color:white}.nav .dot{width:7px;height:7px;border-radius:50%;background:#56d4c8;flex-shrink:0}
+.side-note{font-size:11px;line-height:1.9;color:#a9bad6;background:#ffffff0d;border-radius:12px;padding:12px;margin-top:22px}
+.main{padding:28px;min-width:0;max-width:1700px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px;flex-wrap:wrap}
+.eyebrow{font-size:11px;color:var(--blue);font-weight:700}.topbar h2{font-size:24px;margin:5px 0 4px}.subtitle{color:var(--muted);font-size:12px}
+.topactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.topactions select{min-width:210px}
+.btn{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 13px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.section{scroll-margin-top:18px;margin-bottom:26px}
+.sectionhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 13px;flex-wrap:wrap}
+.sectionhead h3{font-size:17px;margin:0}.sectionhead p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.pill{font-size:10px;background:#e8efff;color:#2754b7;border-radius:20px;padding:5px 10px;white-space:nowrap}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);min-width:0}
+.kpi{position:relative;overflow:hidden}
+.kpi:after{content:'';position:absolute;width:75px;height:75px;border-radius:50%;background:var(--wash,#e9f1ff);left:-20px;top:-22px}
+.kpi-label{font-size:11px;color:var(--muted);position:relative;z-index:1}
+.kpi-value{font-size:25px;font-weight:800;margin:9px 0 4px;position:relative;z-index:1;direction:ltr;text-align:right}
+.kpi-foot{font-size:10px;color:var(--muted);position:relative;z-index:1}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chartcard{min-height:340px}.charttitle{font-size:13px;font-weight:700;margin:0 0 4px}
+.chartsub{font-size:10px;color:var(--muted);margin-bottom:14px}
+.chartwrap{height:255px;position:relative}.chartwrap.tall{height:340px}
+.insight{background:#f7faff;border:1px solid #dce8fb;border-right:4px solid var(--blue);padding:13px 15px;border-radius:10px;font-size:12px;line-height:2;margin:12px 0 15px}
+.insight strong{color:#1749a4}
+.note{background:#fff8e8;border:1px solid #f5dfaa;border-right:4px solid var(--orange);border-radius:10px;padding:12px 14px;font-size:11px;line-height:2;color:#79561c;margin:12px 0}
+.note.info{background:#eef4ff;border-color:#cfdcf7;border-right-color:var(--blue);color:#1e3a8a}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:13px;max-height:440px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}
+thead{position:sticky;top:0;z-index:1}
+th{background:#eef3fb;color:#425573;font-weight:700;text-align:right;padding:11px 12px;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid #edf1f7}
+tbody tr:hover{background:#f7faff}tbody tr:last-child td{border-bottom:0}
+.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+select,input{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:white;font:inherit;font-size:12px;color:var(--ink);min-width:180px}
+.status{display:inline-block;border-radius:30px;padding:3px 8px;font-size:10px}
+.good{background:#e3f8ef;color:#137c55}.warn{background:#fff0dc;color:#98600d}.bad{background:#fde8ed;color:#b52e4c}
+.info-b{background:#eef4ff;color:#1e40af}.muted{color:var(--muted)}
+.footer{font-size:10px;color:var(--muted);text-align:center;padding:24px 0 10px}
+.chartgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.up{color:#16a34a;font-weight:700}.down{color:#dc4c64;font-weight:700}
+@media(max-width:1050px){.layout{grid-template-columns:205px minmax(0,1fr)}.main{padding:20px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){.layout{display:block}.sidebar{position:relative;height:auto;padding:13px}.nav{display:flex;overflow:auto;gap:5px;padding-top:10px}.navlabel,.side-note{display:none}.nav a{white-space:nowrap;padding:8px 10px}.main{padding:14px}.topbar{display:block}.topactions{margin-top:12px}.topbar h2{font-size:20px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpis .kpi:nth-child(5){grid-column:span 2}.two,.three,.chartgrid{grid-template-columns:1fr}.card{padding:13px}.kpi-value{font-size:21px}.chartcard{min-height:320px}}
+@media print{.sidebar,.topactions,.filters,.btn{display:none!important}.layout{display:block}.main{padding:0;max-width:none}.card{box-shadow:none;break-inside:avoid}.section{break-inside:avoid}.chartwrap{height:220px}.tablewrap{max-height:none;overflow:visible}body{background:white}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><div class="brandicon">↗</div><div><h1>داشبورد نظام ارجاع</h1><small>شبکه بهداشت و درمان اردستان</small></div></div>
+<div class="navlabel">نمای کلی</div>
+<nav class="nav">
+<a class="active" href="#overview"><span class="dot"></span>خلاصه مدیریتی</a>
+<a href="#s1"><span class="dot"></span>ارجاع پزشکان</a>
+<a href="#s2"><span class="dot"></span>نوبت‌گیری پزشکان</a>
+<a href="#s3"><span class="dot"></span>پسخوراند پزشکان</a>
+<a href="#s4"><span class="dot"></span>بار ویزیت</a>
+<a href="#s5"><span class="dot"></span>نسبت ماد به سیب</a>
+<a href="#s6"><span class="dot"></span>تحلیل مراکز</a>
+<a href="#s7"><span class="dot"></span>پاسخگویی سطح یک</a>
+<a href="#s8"><span class="dot"></span>تخصص‌ها</a>
+</nav>
+<div class="side-note">مبنای تحلیل: فایل «اطلاعات ارجاعات آذر ماه». اعداد مطابق شیت منبع حفظ شده‌اند؛ موارد بدون تطبیق ماهانه یا مرکز نامشخص، حدس زده نشده‌اند.</div>
+</aside>
+<main class="main">
+<header class="topbar">
+<div><div class="eyebrow">گزارش مدیریتی • آذر ۱۴۰۵</div><h2>پایش عملکرد نظام ارجاع الکترونیک</h2><div class="subtitle">تحلیل پزشک‌به‌پزشک، مرکز‌به‌مرکز و تخصص‌به‌تخصص با مقایسه آبان ۱۴۰۵</div></div>
+<div class="topactions">
+<label for="centerFilter" style="align-self:center;font-size:12px;color:var(--muted)">فیلتر مرکز:</label>
+<select id="centerFilter" onchange="applyFilter()"><option value="همه مراکز">همه مراکز</option></select>
+<button class="btn" onclick="window.print()">چاپ / PDF</button>
+<button class="btn primary" onclick="downloadCSV()">خروجی CSV</button>
+</div>
+</header>
+
+<section id="overview" class="section">
+<div class="sectionhead"><div><h3>خلاصه مدیریتی آذر ۱۴۰۵</h3><p>مقایسه شاخص‌های کلیدی با آبان ۱۴۰۵</p></div><span class="pill">داده رسمی</span></div>
+<div class="grid kpis" id="ovKpis"></div>
+<div class="grid two">
+<div class="card chartcard"><div class="charttitle">مقایسه شاخص‌های کلان</div><div class="chartsub">آبان در برابر آذر</div><div class="chartwrap tall"><canvas id="ovChart"></canvas></div></div>
+<div class="card"><div class="charttitle">یافته‌های کلیدی</div><div id="ovFindings"></div></div></div>
+</section>
+
+<section id="s1" class="section">
+<div class="sectionhead"><div><h3>ارجاع پزشکان به سطح دو</h3><p>درصد ارجاع نسبت به ویزیت سیب • هدف ۱۰ تا ۱۵ درصد</p></div><span class="pill">شیت ۱ و ۲</span></div>
+<div class="grid kpis" id="s1Kpis"></div>
+<div class="card chartcard"><div class="charttitle">درصد ارجاع هر پزشک — آذر ۱۴۰۵</div><div class="chartsub">خطوط هدف ۱۰٪ و ۱۵٪</div><div class="chartwrap tall"><canvas id="s1Chart"></canvas></div></div>
+<div class="insight" id="s1Insight"></div>
+<div class="tablewrap" id="s1Table"></div>
+<div class="card chartcard" style="margin-top:14px"><div class="charttitle">مقایسه درصد ارجاع پزشکان (آبان و آذر)</div><div class="chartsub">تغییرات نسبت به ماه قبل</div><div class="chartwrap tall"><canvas id="s1CompChart"></canvas></div></div>
+</section>
+
+<section id="s2" class="section">
+<div class="sectionhead"><div><h3>نوبت‌گیری پزشکان</h3><p>درصد اخذ نوبت نسبت به ارجاع • هدف ۱۰۰٪</p></div><span class="pill">شیت ۳، ۴، ۵</span></div>
+<div class="grid kpis" id="s2Kpis"></div>
+<div class="card chartcard"><div class="charttitle">درصد اخذ نوبت هر پزشک — آذر ۱۴۰۵</div><div class="chartsub">خط هدف ۱۰۰٪</div><div class="chartwrap tall"><canvas id="s2Chart"></canvas></div></div>
+<div class="insight" id="s2Insight"></div>
+<div class="tablewrap" id="s2Table"></div>
+<div class="card chartcard" style="margin-top:14px"><div class="charttitle">مقایسه درصد اخذ نوبت پزشکان (آبان و آذر)</div><div class="chartsub">تغییرات نسبت به ماه قبل</div><div class="chartwrap tall"><canvas id="s2CompChart"></canvas></div></div>
+<div class="insight" id="s2CompInsight"></div>
+</section>
+
+<section id="s3" class="section">
+<div class="sectionhead"><div><h3>پسخوراند پزشکان</h3><p>نرخ پسخوراند نسبت به ارجاع • مبنای فایل منبع</p></div><span class="pill">شیت ۶ و ۷</span></div>
+<div class="grid kpis" id="s3Kpis"></div>
+<div class="card chartcard"><div class="charttitle">درصد پسخوراند هر پزشک — آذر ۱۴۰۵</div><div class="chartsub">مقادیر بالاتر از ۱۰۰٪ مربوط به پسخوراند ارجاعات دوره‌های قبل است</div><div class="chartwrap tall"><canvas id="s3Chart"></canvas></div></div>
+<div class="note info">در فایل منبع، ستون «درصد پسخوراند» با مخرج <b>ارجاع</b> محاسبه شده، نه نوبت. مواردی که پسخوراند بیشتر از نوبت این ماه است، مربوط به ارجاعات قبلی است و نشانه خطا نیست.</div>
+<div class="insight" id="s3Insight"></div>
+<div class="note info">نرخ پسخوراند پزشکان در این داشبورد بر اساس تعداد پسخوراند تقسیم بر تعداد ارجاع محاسبه شده است. در درصد درج‌شده در شیت ۷ برای مرضیه شفیعی (۲۸٫۸۹٪ در فایل در برابر ۳۸٫۸۹٪ بر اساس تعدادها) و مهدیه سادات هاشمی تهرانی (۷٫۴٪ در فایل در برابر ۷٫۱۴٪ بر اساس تعدادها) مغایرت وجود دارد؛ تعدادهای خام بدون تغییر حفظ شده‌اند.</div>
+<div class="tablewrap" id="s3Table"></div>
+</section>
+
+<section id="s4" class="section">
+<div class="sectionhead"><div><h3>بار ویزیت پزشکان</h3><p>تعداد ویزیت به ازای هر فرد • حد مطلوب ۰٫۸ تا ۱٫۲</p></div><span class="pill">شیت ۱۲</span></div>
+<div class="card chartcard"><div class="charttitle">بار ویزیت هر پزشک — آذر ۱۴۰۵</div><div class="chartsub">خطوط مطلوب ۰٫۸ و ۱٫۲</div><div class="chartwrap tall"><canvas id="s4Chart"></canvas></div></div>
+<div class="insight" id="s4Insight"></div>
+<div class="tablewrap" id="s4Table"></div>
+</section>
+
+<section id="s5" class="section">
+<div class="sectionhead"><div><h3>نسبت ثبت ویزیت ماد به سیب</h3><p>حد مطلوب ۱ • بازه قابل قبول ۰٫۹۷ تا ۱٫۰۳</p></div><span class="pill">شیت ۱۳ و ۱۴</span></div>
+<div class="card chartcard"><div class="charttitle">نسبت ماد به سیب هر پزشک — آذر ۱۴۰۵</div><div class="chartsub">خطوط مطلوب ۰٫۹۷، ۱ و ۱٫۰۳</div><div class="chartwrap tall"><canvas id="s5Chart"></canvas></div></div>
+<div class="chartgrid" id="s5TrendWrap" style="margin-top:14px">
+<div class="card chartcard"><div class="charttitle">روند مجموع ماد و سیب</div><div class="chartsub">آبان در برابر آذر</div><div class="chartwrap"><canvas id="s5Trend"></canvas></div></div>
+<div class="card chartcard"><div class="charttitle">نسبت ماد به سیب — روند</div><div class="chartsub">خط هدف ۱</div><div class="chartwrap"><canvas id="s5TrendR"></canvas></div></div>
+</div>
+<div class="note" id="s5Note"></div>
+<div class="insight" id="s5Insight"></div>
+<div class="tablewrap" id="s5Table"></div>
+</section>
+
+<section id="s6" class="section">
+<div class="sectionhead"><div><h3>تحلیل مراکز — ارجاع، نوبت و پسخوراند</h3><p>آذر ۱۴۰۵ • به تفکیک مرکز</p></div><span class="pill">شیت ۸، ۹، ۱۰</span></div>
+<div class="grid three">
+<div class="card chartcard"><div class="charttitle">درصد ارجاع هر مرکز</div><div class="chartsub">خطوط هدف ۱۰٪ و ۱۵٪</div><div class="chartwrap tall"><canvas id="s6a"></canvas></div></div>
+<div class="card chartcard"><div class="charttitle">درصد نوبت‌گیری هر مرکز</div><div class="chartsub">خط هدف ۱۰۰٪</div><div class="chartwrap tall"><canvas id="s6b"></canvas></div></div>
+<div class="card chartcard"><div class="charttitle">درصد پسخوراند هر مرکز</div><div class="chartsub">نسبت به ارجاع</div><div class="chartwrap tall"><canvas id="s6c"></canvas></div></div>
+</div>
+<div class="insight" id="s6Insight"></div>
+<div class="tablewrap" id="s6Table"></div>
+</section>
+
+<section id="s7" class="section">
+<div class="sectionhead"><div><h3>پاسخگویی سطح یک به نیاز درمانی</h3><p>مقایسه آذر و آبان • مراکز + کل شهرستان</p></div><span class="pill">شیت ۱۱</span></div>
+<div class="card chartcard"><div class="charttitle">درصد پاسخگویی هر مرکز و کل شهرستان</div><div class="chartsub">آذر در برابر آبان — کل شهرستان برای مقایسه در انتهای نمودار اضافه شده است</div><div class="chartwrap tall"><canvas id="s7Chart"></canvas></div></div>
+<div class="insight" id="s7Insight"></div>
+<div class="tablewrap" id="s7Table"></div>
+</section>
+
+<section id="s8" class="section">
+<div class="sectionhead"><div><h3>تحلیل تخصص‌ها</h3><p>نوبت و پسخوراند به تفکیک تخصص • آذر ۱۴۰۵</p></div><span class="pill">شیت ۴۱ و ۴۲</span></div>
+<div class="chartgrid">
+<div class="card chartcard"><div class="charttitle">تعداد نوبت هر تخصص</div><div class="chartsub">مجموع: ۳۰۷ نوبت</div><div class="chartwrap tall"><canvas id="s8a"></canvas></div></div>
+<div class="card chartcard"><div class="charttitle">درصد پسخوراند هر تخصص</div><div class="chartsub">مواردی که نوبت صفر دارند اما پسخوراند دارند</div><div class="chartwrap tall"><canvas id="s8b"></canvas></div></div>
+</div>
+<div class="note info">مجموع پسخوراند تخصص‌ها ۲۶۸ مورد و مجموع کل شهرستان ۲۷۶ مورد است؛ اختلاف ۸ مورد در فایل منبع توضیح داده نشده است. در برخی تخصص‌ها تعداد پسخوراند از تعداد نوبت آذر بیشتر است؛ داده‌ها بدون اصلاح و مطابق شیت منبع نمایش داده می‌شوند.</div>
+<div class="insight" id="s8Insight"></div>
+<div class="tablewrap" id="s8Table"></div>
+</section>
+
+<div class="footer">داشبورد تحلیلی بر پایه فایل اطلاعات ارجاعات آذر ۱۴۰۵ • داده‌ها مطابق شیت‌های منبع حفظ شده‌اند • اختلاف پسخوراند تخصص‌ها و کل شهرستان شفاف‌سازی شده است</div>
+</main>
+</div>
+
+<script>
+/* ─── داده‌های آذر ۱۴۰۵ با مقایسه آبان ─── */
+var D=[
+{n:"احمدعلي شفيعي زاده",c:"شهید نساجی زواره",vA:423,rA:72,aA:19,fA:19,vM:526,rM:65,aM:17,fM:7,load:1.081841432225064,mad:439.0,sib:423.0},
+{n:"حسن ذبیحی اردستانی",c:"شماره دو اردستان",vA:373,rA:89,aA:46,fA:35,vM:443,rM:109,aM:43,fM:30,load:1.1371951219512195,mad:319.0,sib:373.0},
+{n:"زهراسادات ميرابوطالبي(امیران و کچو رستاق)",c:"شهید نساجی زواره",vA:157,rA:23,aA:11,fA:7,vM:165,rM:29,aM:15,fM:6,load:1.0536912751677852,mad:132.0,sib:157.0},
+{n:"زهراسادات ميرابوطالبي(زواره)",c:"شهید نساجی زواره",vA:184,rA:26,aA:6,fA:15,vM:190,rM:20,aM:6,fM:9,load:1.0165745856353592,mad:187.0,sib:184.0},
+{n:"ساناز شريفي نودهي",c:"شبانه روزی مهاباد",vA:300,rA:8,aA:1,fA:2,vM:492,rM:3,aM:1,fM:2,load:1.056338028169014,mad:295.0,sib:300.0},
+{n:"فاطمه پیله ور",c:"نامشخص در فایل",vA:342,rA:58,aA:29,fA:20,vM:null,rM:28,aM:null,fM:null,load:1.0721003134796239,mad:326.0,sib:342.0},
+{n:"سيده فاطمه عريضي(نهوج)",c:"نهوج",vA:88,rA:9,aA:7,fA:1,vM:116,rM:19,aM:15,fM:6,load:1.0602409638554218,mad:91.0,sib:88.0},
+{n:"سيده فاطمه عريضي(نیسیان)",c:"نیسیان",vA:156,rA:19,aA:18,fA:9,vM:194,rM:44,aM:39,fM:13,load:1.0684931506849316,mad:158.0,sib:156.0},
+{n:"فاطمه پیله ور (مهاباد)",c:"شبانه روزی مهاباد",vA:56,rA:4,aA:1,fA:0,vM:null,rM:25,aM:null,fM:null,load:1.037037037037037,mad:53.0,sib:56.0},
+{n:"فاطمه محمدي هرندي",c:"شماره یک اردستان",vA:321,rA:56,aA:34,fA:20,vM:453,rM:67,aM:36,fM:20,load:1.055921052631579,mad:288.0,sib:321.0},
+{n:"فاطمه محمدی هرندی (مهاباد)",c:"شبانه روزی مهاباد",vA:65,rA:15,aA:5,fA:0,vM:null,rM:null,aM:null,fM:null,load:1.0,mad:99.0,sib:65.0},
+{n:"محمد ملائي",c:"شبانه روزی مهاباد",vA:513,rA:76,aA:19,fA:14,vM:548,rM:52,aM:12,fM:6,load:1.1299559471365639,mad:510.0,sib:513.0},
+{n:"محمدجواد اشرفي مهابادي",c:"شبانه روزی مهاباد",vA:635,rA:7,aA:4,fA:3,vM:370,rM:7,aM:2,fM:3,load:1.0986159169550174,mad:726.0,sib:635.0},
+{n:"مرضيه شفيعي",c:"شبانه روزی مهاباد",vA:425,rA:18,aA:2,fA:7,vM:527,rM:5,aM:1,fM:3,load:1.0814249363867685,mad:null,sib:425.0},
+{n:"مسعود عظيميان زواره",c:"شهید نساجی زواره",vA:643,rA:70,aA:30,fA:28,vM:744,rM:84,aM:25,fM:30,load:1.1202090592334495,mad:608.0,sib:643.0},
+{n:"مهتاب سادات فياض دستجردي",c:"شماره دو اردستان",vA:238,rA:49,aA:17,fA:27,vM:288,rM:75,aM:16,fM:32,load:1.0484581497797356,mad:246.0,sib:238.0},
+{n:"مهدي حقيرزواره",c:"شماره دو اردستان",vA:395,rA:105,aA:48,fA:49,vM:366,rM:93,aM:31,fM:55,load:1.1126760563380282,mad:324.0,sib:395.0},
+{n:"مهديه سادات هاشمي تهراني",c:"شبانه روزی مهاباد",vA:627,rA:28,aA:0,fA:2,vM:487,rM:38,aM:0,fM:8,load:1.1297297297297297,mad:640.0,sib:627.0},
+{n:"نيلوفر موسياني(نهوج)",c:"نهوج",vA:62,rA:14,aA:9,fA:6,vM:46,rM:3,aM:0,fM:0,load:1.0333333333333334,mad:61.0,sib:62.0},
+{n:"عباس موسیانی",c:"نامشخص در فایل",vA:56,rA:0,aA:0,fA:0,vM:null,rM:null,aM:null,fM:null,load:1.0,mad:89.0,sib:56.0},
+{n:"نيلوفر موسياني(نیسیان)",c:"نیسیان",vA:275,rA:40,aA:21,fA:12,vM:247,rM:49,aM:33,fM:11,load:1.1270491803278688,mad:283.0,sib:275.0}
+];
+
+var CN=[
+{n:"شبانه روزی مهاباد",vA:2677,rA:156,aA:32,fA:28,vM:2780,rM:128,aM:21,fM:23,rrM:50.61,rrA:38.38},
+{n:"شماره دو اردستان",vA:1006,rA:243,aA:111,fA:111,vM:1097,rM:277,aM:90,fM:117,rrM:44.58,rrA:38.01},
+{n:"شماره یک اردستان",vA:820,rA:137,aA:74,fA:47,vM:913,rM:124,aM:61,fM:34,rrM:42.9,rrA:38.25},
+{n:"شهید نساجی زواره",vA:1250,rA:168,aA:55,fA:62,vM:1462,rM:171,aM:48,fM:47,rrM:51.72,rrA:41.56},
+{n:"نهوج",vA:150,rA:23,aA:16,fA:7,vM:162,rM:22,aM:15,fM:6,rrM:55.3,rrA:73.77},
+{n:"نیسیان",vA:431,rA:59,aA:39,fA:21,vM:441,rM:93,aM:72,fM:24,rrM:56.14,rrA:46.23}
+];
+
+var SP=[
+{n:"عفونی و گرمسیری",a:0,f:0},
+{n:"ارتوپدی",a:31,f:18},
+{n:"پوست",a:11,f:7},
+{n:"داخلی",a:61,f:45},
+{n:"قلب و عروق",a:73,f:59},
+{n:"مغز و اعصاب",a:11,f:11},
+{n:"بیهوشی",a:0,f:1},
+{n:"جراحی عمومی",a:15,f:9},
+{n:"جراحی کلیه و مجاری",a:1,f:6},
+{n:"جراحی مغز و اعصاب",a:0,f:12},
+{n:"چشم‌پزشکی",a:78,f:44},
+{n:"روان‌پزشکی",a:1,f:8},
+{n:"زنان و زایمان",a:29,f:33},
+{n:"طب فیزیکی",a:4,f:6},
+{n:"کودکان",a:9,f:6},
+{n:"گوش و حلق و بینی",a:3,f:3}
+];
+
+var T={vA:6334,vM:6855,rA:786,rM:815,aA:327,aM:307,fA:276,fM:251,madA:5874,madM:6895,sibA:6334,sibM:6855};
+var CITY_RESP={mehr:48.05,aban:40.32};
+
+
+var C={blue:'#2563eb',teal:'#0f9d91',purple:'#7c3aed',orange:'#e58a22',red:'#dc4c64',gray:'#94a3b8',green:'#16a34a'};
+var fmt=function(v,d){d=d||0;if(v===null||v===undefined||v==='')return '—';var n=Number(v);if(!isFinite(n))return '—';return n.toLocaleString('fa-IR',{maximumFractionDigits:d,minimumFractionDigits:d});};
+var pct=function(v,d){d=(d===undefined)?2:d;if(v===null||v===undefined||v==='')return '—';var n=Number(v);if(!isFinite(n))return '—';return fmt(n,d)+'٪';};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});};
+var refPct=function(d){return d.vA?d.rA/d.vA*100:0;};
+var refPctM=function(d){return d.vM!=null&&d.vM>0&&d.rM!=null?d.rM/d.vM*100:null;};
+var apptPct=function(d){return d.rA?d.aA/d.rA*100:0;};
+var apptPctM=function(d){return d.rM!=null&&d.rM>0&&d.aM!=null?d.aM/d.rM*100:null;};
+var fbPct=function(d){return d.rA?d.fA/d.rA*100:0;};
+var ratio=function(d){return d.mad!=null&&d.sib?d.mad/d.sib:null;};
+var sgn=function(v){return v>=0?'+':'';};
+var charts={};
+function kill(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+
+var tlPlugin={id:'tl',afterDatasetsDraw:function(ch){
+var tl=ch.options.plugins.targetLines||[];if(!tl.length)return;
+var ctx=ch.ctx,ca=ch.chartArea,sc=ch.scales;
+var horiz=ch.options.indexAxis==='y';ctx.save();
+tl.forEach(function(t){
+ if(horiz){var x=sc.x.getPixelForValue(t.value);if(x<ca.left||x>ca.right)return;
+  ctx.beginPath();ctx.setLineDash([6,5]);ctx.strokeStyle=t.color||C.red;ctx.lineWidth=2;
+  ctx.moveTo(x,ca.top);ctx.lineTo(x,ca.bottom);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=t.color||C.red;ctx.font='10px Vazirmatn';ctx.fillText(t.label,x+3,ca.top+12);
+ }else{var y=sc.y.getPixelForValue(t.value);if(y<ca.top||y>ca.bottom)return;
+  ctx.beginPath();ctx.setLineDash([6,5]);ctx.strokeStyle=t.color||C.red;ctx.lineWidth=2;
+  ctx.moveTo(ca.left,y);ctx.lineTo(ca.right,y);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=t.color||C.red;ctx.font='10px Vazirmatn';ctx.fillText(t.label,ca.left+4,y-5);
+ }
+});ctx.restore();}};
+
+function mchart(id,type,labels,ds,opts){
+opts=opts||{};kill(id);
+var el=document.getElementById(id);if(!el)return;
+var wrap=el.closest('.chartwrap');if(!wrap)return;
+var oldSvg=document.getElementById(id+'_svg');if(oldSvg)oldSvg.remove();
+el.style.display='none';
+var horiz=!!opts.horizontal, lines=opts.targetLines||[];
+var W=900, H=horiz?Math.max(340,labels.length*34+70):300;
+if(wrap&&horiz)wrap.style.height=H+'px';
+var vals=[];
+ds.forEach(function(d){(d.data||[]).forEach(function(v){if(v!==null&&v!==undefined&&isFinite(Number(v)))vals.push(Number(v));});});
+var max=Math.max(1,...vals,...lines.map(function(x){return Number(x.value)||0;}));
+max=max*1.14;
+var svg='<svg id="'+id+'_svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="100%" height="100%" role="img" aria-label="نمودار '+esc(labels.join('، '))+'" style="font-family:Tahoma,Arial,sans-serif;overflow:visible">';
+var colors=ds.map(function(d){return d.backgroundColor||'#2563eb';});
+if(horiz){
+ var L=225,R=72,T=24,B=28, plotW=W-L-R, rowH=(H-T-B)/Math.max(labels.length,1);
+ for(var t=0;t<=4;t++){
+  var x=L+plotW*t/4;
+  svg+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+(H-B)+'" stroke="#e8edf5" stroke-width="1"/>';
+  svg+='<text x="'+x+'" y="'+(H-28)+'" text-anchor="middle" fill="#75839a" font-size="11">'+(opts.percent?pct(max*t/4,0):fmt(max*t/4,0))+'</text>';
+ }
+ lines.forEach(function(line){
+  var x=L+plotW*(Number(line.value)||0)/max;
+  svg+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+(H-B)+'" stroke="'+(line.color||'#dc4c64')+'" stroke-width="2" stroke-dasharray="6 5"/>';
+  if(line.label)svg+='<text x="'+(x+3)+'" y="'+(T+10)+'" fill="'+(line.color||'#dc4c64')+'" font-size="10">'+esc(line.label)+'</text>';
+ });
+ labels.forEach(function(label,i){
+  var cy=T+rowH*(i+.5);
+  svg+='<text x="'+(L-12)+'" y="'+(cy+4)+'" text-anchor="end" fill="#45546c" font-size="11">'+esc(label)+'</text>';
+  var bh=Math.min(17,(rowH-5)/Math.max(ds.length,1));
+  ds.forEach(function(d,j){
+   var v=d.data[i];if(v===null||v===undefined||!isFinite(Number(v)))return;
+   var n=Number(v), w=Math.max(0,plotW*n/max);
+   var y=cy+(j-(ds.length-1)/2)*(bh+2)-bh/2;
+   svg+='<rect x="'+L+'" y="'+y+'" width="'+w+'" height="'+bh+'" rx="4" fill="'+colors[j]+'"/>';
+   var tx=Math.min(L+w+6,W-4);
+   svg+='<text x="'+tx+'" y="'+(y+bh-3)+'" text-anchor="start" fill="#334155" font-size="10">'+(opts.percent?pct(n,1):fmt(n,1))+'</text>';
+  });
+ });
+}else{
+ var L=58,R=22,T=26,B=66, plotW=W-L-R, plotH=H-T-B, groupW=plotW/Math.max(labels.length,1);
+ for(var t=0;t<=4;t++){
+  var y=T+plotH*t/4, v=max*(1-t/4);
+  svg+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e8edf5"/>';
+  svg+='<text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" fill="#75839a" font-size="10">'+(opts.percent?pct(v,0):fmt(v,0))+'</text>';
+ }
+ lines.forEach(function(line){
+  var y=T+plotH*(1-(Number(line.value)||0)/max);
+  svg+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="'+(line.color||'#dc4c64')+'" stroke-width="2" stroke-dasharray="6 5"/>';
+  if(line.label)svg+='<text x="'+(W-R-4)+'" y="'+(y-4)+'" text-anchor="end" fill="'+(line.color||'#dc4c64')+'" font-size="10">'+esc(line.label)+'</text>';
+ });
+ labels.forEach(function(label,i){
+  var gx=L+groupW*i+groupW/2, bw=Math.min(48,groupW/(ds.length+1));
+  ds.forEach(function(d,j){
+   var v=d.data[i];if(v===null||v===undefined||!isFinite(Number(v)))return;
+   var n=Number(v), h=Math.max(0,plotH*n/max), x=gx+(j-(ds.length-1)/2)*(bw+3)-bw/2, y=T+plotH-h;
+   svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="4" fill="'+colors[j]+'"/>';
+   svg+='<text x="'+(x+bw/2)+'" y="'+Math.max(12,y-5)+'" text-anchor="middle" fill="#334155" font-size="10">'+(opts.percent?pct(n,1):fmt(n,0))+'</text>';
+  });
+  svg+='<text x="'+gx+'" y="'+(H-35)+'" text-anchor="middle" fill="#45546c" font-size="11">'+esc(label)+'</text>';
+ });
+}
+var legY=H-12, legX=W/2-(ds.length*90)/2;
+ds.forEach(function(d,i){
+ var x=legX+i*180;
+ svg+='<rect x="'+x+'" y="'+(legY-9)+'" width="10" height="10" rx="2" fill="'+colors[i]+'"/><text x="'+(x+15)+'" y="'+legY+'" fill="#45546c" font-size="11">'+esc(d.label||'')+'</text>';
+});
+svg+='</svg>';wrap.insertAdjacentHTML('beforeend',svg);
+}
+
+function bds(l,d,c){return {label:l,data:d,backgroundColor:c,borderRadius:5,maxBarThickness:26};}
+function setTable(id,headers,rows){
+var el=document.getElementById(id);if(!el)return;
+var html='<table><thead><tr>'+headers.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>';
+rows.forEach(function(r){html+='<tr>';r.forEach(function(v,i){
+ var isHtml=(typeof v==='string'&&v.indexOf('<span')===0);
+ html+='<td class="'+(i>0?'num':'')+'">'+(isHtml?v:esc(v))+'</td>';
+});html+='</tr>';});
+html+='</tbody></table>';el.innerHTML=html;
+}
+function sel(){return document.getElementById('centerFilter').value;}
+
+function renderOverview(){
+var c=sel();var v,r,a,f,vP,rP,aP,fP;
+if(c==='همه مراکز'){v=T.vA;r=T.rA;a=T.aA;f=T.fA;vP=T.vM;rP=T.rM;aP=T.aM;fP=T.fM;}
+else{var x=CN.find(function(y){return y.n===c;});if(x){v=x.vA;r=x.rA;a=x.aA;f=x.fA;}else{v=0;r=0;a=0;f=0;}vP=null;rP=null;aP=null;fP=null;}
+var rate=v?r/v*100:0;
+var prevRate=c==='همه مراکز'?(T.rM/T.vM*100):null;
+var rateDiff=prevRate==null?null:rate-prevRate;
+var kp=[
+{l:'تعداد ویزیت سیب',val:fmt(v),foot:c==='همه مراکز'?'آبان: '+fmt(vP)+' • تغییر: '+pct((v-vP)/vP*100,1):'آمار مرکز انتخابی',wash:'#e6efff'},
+{l:'ارجاعات سطح دو',val:fmt(r),foot:c==='همه مراکز'?'آبان: '+fmt(rP)+' • تغییر: '+pct((r-rP)/rP*100,1):'آمار مرکز انتخابی',wash:'#e1f7f2'},
+{l:'درصد ارجاع',val:pct(rate),foot:c==='همه مراکز'?'آبان: '+pct(prevRate)+' • تغییر: '+sgn(rateDiff)+pct(rateDiff):'هدف ۱۰ تا ۱۵ درصد',wash:'#f0e8ff'},
+{l:'نوبت‌گیری',val:fmt(a),foot:c==='همه مراکز'?'آبان: '+fmt(aP)+' • تغییر: '+pct((a-aP)/aP*100,1):'آمار مرکز انتخابی',wash:'#fff0db'},
+{l:'پسخوراند',val:fmt(f),foot:c==='همه مراکز'?'آبان: '+fmt(fP)+' • تغییر: '+pct((f-fP)/fP*100,1):'آمار مرکز انتخابی',wash:'#ffe4e6'}];
+document.getElementById('ovKpis').innerHTML=kp.map(function(k){
+ return '<div class="card kpi" style="--wash:'+k.wash+'"><div class="kpi-label">'+k.l+'</div><div class="kpi-value">'+k.val+'</div><div class="kpi-foot">'+k.foot+'</div></div>';
+}).join('');
+if(c==='همه مراکز'){
+ var rrNow=T.rA/T.vA*100, rrPrev=T.rM/T.vM*100;
+ var apNow=T.aA/T.rA*100, apPrev=T.aM/T.rM*100;
+ var fbNow=T.fA/T.rA*100, fbPrev=T.fM/T.rM*100;
+ var madNow=T.madA/T.sibA, madPrev=T.madM/T.sibM;
+ document.getElementById('ovFindings').innerHTML=
+ '<div class="insight"><b>ارجاع سطح دو:</b> از '+fmt(T.rM)+' در آبان به '+fmt(T.rA)+' در آذر رسیده است. نرخ ارجاع از '+pct(rrPrev)+' به '+pct(rrNow)+' تغییر کرده و در محدوده مطلوب ۱۰ تا ۱۵ درصد قرار دارد.</div>'+
+ '<div class="insight"><b>نوبت‌گیری:</b> تعداد نوبت از '+fmt(T.aM)+' به '+fmt(T.aA)+' رسیده است؛ نرخ اخذ نوبت از '+pct(apPrev)+' به '+pct(apNow)+' تغییر کرده است.</div>'+
+ '<div class="insight"><b>پسخوراند:</b> از '+fmt(T.fM)+' به '+fmt(T.fA)+' رسیده است؛ نرخ پسخوراند نسبت به ارجاع از '+pct(fbPrev)+' به '+pct(fbNow)+' تغییر کرده است.</div>'+
+ '<div class="insight"><b>ماد/سیب:</b> نسبت تجمیعی از '+fmt(madPrev,4)+' به '+fmt(madNow,4)+' رسیده و در آذر پایین‌تر از بازه قابل قبول ۰٫۹۷ تا ۱٫۰۳ است.</div>'+
+ '<div class="note info">مجموع پسخوراند کل شهرستان در آذر ۲۷۶ مورد و مجموع پسخوراند تخصص‌ها ۲۶۸ مورد است؛ اختلاف ۸ مورد در فایل منبع توضیح داده نشده و در داشبورد به‌صورت جداگانه حفظ شده است. مرکز سازمانی دو ردیف «فاطمه پیله ور» و «عباس موسیانی» در فایل مشخص نشده و در جدول با عنوان «نامشخص در فایل» نمایش داده شده‌اند. ردیف‌های بدون تطبیق قطعی پزشک در مقایسه ماهانه خالی مانده‌اند.</div>';
+}else{
+ document.getElementById('ovFindings').innerHTML='<div class="insight">شاخص‌های خلاصه برای مرکز انتخابی نمایش داده می‌شوند. مقایسه ماهانه در سطح شهرستان ارائه شده است.</div>';
+}
+if(c==='همه مراکز'){mchart('ovChart','bar',['ارجاعات','نوبت','پسخوراند'],[bds('آبان',[T.rM,T.aM,T.fM],C.gray),bds('آذر',[T.rA,T.aA,T.fA],C.blue)]);}
+else{mchart('ovChart','bar',['ارجاعات','نوبت','پسخوراند'],[bds('آذر',[r,a,f],C.blue)]);}
+}
+
+function renderS1(){
+var c=sel();var rows=c==='همه مراکز'?D:D.filter(function(d){return d.c===c;});
+var sum=rows.reduce(function(s,d){return {v:s.v+d.vA,r:s.r+d.rA,rM:s.rM+d.rM};},{v:0,r:0,rM:0});
+var rate=sum.v?sum.r/sum.v*100:0;
+var kp=[['ویزیت',fmt(sum.v),'#e6efff'],['ارجاع آذر',fmt(sum.r),'#e1f7f2'],['درصد ارجاع',pct(rate),'#f0e8ff'],['تغییر نسبت به آبان',pct((sum.r-sum.rM)/sum.rM*100,1),'#fff0db']];
+document.getElementById('s1Kpis').innerHTML=kp.map(function(x){return '<div class="card kpi" style="--wash:'+x[2]+'"><div class="kpi-label">'+x[0]+'</div><div class="kpi-value">'+x[1]+'</div></div>';}).join('');
+var sorted=rows.slice().sort(function(a,b){return refPct(b)-refPct(a);});
+var labels=sorted.map(function(d){return d.n+' · '+d.c;});
+var dtAban=sorted.map(function(d){return +refPct(d).toFixed(2);});
+var dtMehr=sorted.map(function(d){var p=refPctM(d);return p==null?null:+p.toFixed(2);});
+labels.push('کل شهرستان');
+dtAban.push(+(T.rA/T.vA*100).toFixed(2));
+dtMehr.push(+(T.rM/T.vM*100).toFixed(2));
+mchart('s1Chart','bar',labels,[bds('درصد ارجاع',dtAban,C.blue)],{horizontal:true,percent:true,targetLines:[{value:10,label:'حداقل ۱۰٪',color:C.orange},{value:15,label:'حداکثر ۱۵٪',color:C.red}]});
+mchart('s1CompChart','bar',labels,[bds('آبان',dtMehr,C.gray),bds('آذر',dtAban,C.blue)],{horizontal:true,percent:true,targetLines:[{value:10,label:'حداقل ۱۰٪',color:C.orange},{value:15,label:'حداکثر ۱۵٪',color:C.red}]});
+var below=rows.filter(function(d){return refPct(d)<10;}).length;
+var inside=rows.filter(function(d){return refPct(d)>=10&&refPct(d)<=15;}).length;
+var above=rows.filter(function(d){return refPct(d)>15;}).length;
+var top=sorted[0];var worst=sorted[sorted.length-1];
+document.getElementById('s1Insight').innerHTML=rows.length?
+('<strong>تحلیل'+(c==='همه مراکز'?' شهرستان':' '+esc(c))+':</strong> درصد ارجاع تجمیعی <strong>'+pct(rate)+'</strong> است و '+(rate>=10&&rate<=15?'در محدوده مطلوب ۱۰ تا ۱۵ درصد قرار دارد':'خارج از محدوده مطلوب است')+'. از '+rows.length+' پزشک، '+below+' نفر کمتر از ۱۰٪، '+inside+' نفر در محدوده و '+above+' نفر بالاتر از ۱۵٪. بیشترین: '+esc(top.n)+' با '+pct(refPct(top))+'؛ کمترین: '+esc(worst.n)+' با '+pct(refPct(worst))+'.')
+:'داده‌ای برای این مرکز یافت نشد.';
+setTable('s1Table',['مرکز','پزشک','ویزیت','ارجاع آذر','ارجاع آبان','درصد آذر','درصد آبان','تغییر واحد','وضعیت'],
+ sorted.map(function(d){
+  var p=refPct(d),prev=refPctM(d),diff=prev==null?null:p-prev;
+  var st=p<10?'<span class="status warn">کمتر از هدف</span>':p>15?'<span class="status bad">بالاتر از هدف</span>':'<span class="status good">در محدوده</span>';
+  return [d.c,d.n,fmt(d.vA),fmt(d.rA),fmt(d.rM),pct(p),pct(prev),(diff==null?'—':sgn(diff)+fmt(diff,2)),st];
+ }));
+}
+
+function renderS2(){
+var c=sel();var rows=c==='همه مراکز'?D:D.filter(function(d){return d.c===c;});
+var sum=rows.reduce(function(s,d){return {r:s.r+d.rA,a:s.a+d.aA};},{r:0,a:0});
+var rate=sum.r?sum.a/sum.r*100:0;
+var kp=[['ارجاع آذر',fmt(sum.r),'#e6efff'],['نوبت آذر',fmt(sum.a),'#e1f7f2'],['درصد نوبت‌گیری',pct(rate),'#f0e8ff'],['تعداد پزشک',fmt(rows.length),'#fff0db']];
+document.getElementById('s2Kpis').innerHTML=kp.map(function(x){return '<div class="card kpi" style="--wash:'+x[2]+'"><div class="kpi-label">'+x[0]+'</div><div class="kpi-value">'+x[1]+'</div></div>';}).join('');
+var sorted=rows.slice().sort(function(a,b){return apptPct(b)-apptPct(a);});
+var labels=sorted.map(function(d){return d.n+' · '+d.c;});
+var dtAban=sorted.map(function(d){return +apptPct(d).toFixed(2);});
+var dtMehr=sorted.map(function(d){var p=apptPctM(d);return p==null?null:+p.toFixed(2);});
+labels.push('کل شهرستان');
+dtAban.push(+(T.aA/T.rA*100).toFixed(2));
+dtMehr.push(+(T.aM/T.rM*100).toFixed(2));
+mchart('s2Chart','bar',labels,[bds('درصد نوبت‌گیری',dtAban,C.teal)],{horizontal:true,percent:true,targetLines:[{value:100,label:'هدف ۱۰۰٪',color:C.red}]});
+mchart('s2CompChart','bar',labels,[bds('آبان',dtMehr,C.gray),bds('آذر',dtAban,C.teal)],{horizontal:true,percent:true,targetLines:[{value:100,label:'هدف ۱۰۰٪',color:C.red}]});
+var zero=rows.filter(function(d){return d.aA===0;}).length;
+document.getElementById('s2Insight').innerHTML=rows.length?
+('<strong>تحلیل:</strong> نرخ نوبت‌گیری تجمیعی <strong>'+pct(rate)+'</strong> است ('+fmt(sum.a)+' نوبت از '+fmt(sum.r)+' ارجاع). '+zero+' پزشک هیچ نوبتی ثبت نکرده‌اند. '+(c==='همه مراکز'?'تعداد نوبت‌های ثبت‌شده از ۳۰۷ در آبان به ۳۲۷ در آذر رسیده است.':''))
+:'داده‌ای یافت نشد.';
+var improve=[];
+rows.forEach(function(d){
+ var appM=apptPct(d), appP=apptPctM(d);
+ if(appP!=null&&appM-appP>10) improve.push(d.n+' (+'+fmt(appM-appP,1)+' واحد)');
+});
+var text='<strong>تحلیل مقایسه‌ای آبان به آذر:</strong><br><ul style="margin:8px 0 0 0;padding-right:20px;line-height:2;">';
+if(improve.length>0){text+='<li style="color:#137c55;"><b>ارتقای چشمگیر نوبت‌گیری (بیش از ۱۰ واحد درصد):</b> '+improve.join('، ')+'</li>';}
+text+='</ul>';
+document.getElementById('s2CompInsight').innerHTML=text;
+setTable('s2Table',['مرکز','پزشک','ارجاع آذر','نوبت آذر','درصد نوبت‌گیری','وضعیت'],
+ sorted.map(function(d){
+  var p=apptPct(d);
+  return [d.c,d.n,fmt(d.rA),fmt(d.aA),pct(p),p===0?'<span class="status bad">بدون نوبت</span>':p<50?'<span class="status warn">پایین</span>':'<span class="status good">قابل قبول</span>'];
+ }));
+}
+
+function renderS3(){
+var c=sel();var rows=c==='همه مراکز'?D:D.filter(function(d){return d.c===c;});
+var sum=rows.reduce(function(s,d){return {r:s.r+d.rA,f:s.f+d.fA};},{r:0,f:0});
+var rate=sum.r?sum.f/sum.r*100:0;
+var kp=[['ارجاع آذر',fmt(sum.r),'#e6efff'],['پسخوراند',fmt(sum.f),'#e1f7f2'],['نرخ پسخوراند',pct(rate),'#f0e8ff'],['تعداد پزشک',fmt(rows.length),'#fff0db']];
+document.getElementById('s3Kpis').innerHTML=kp.map(function(x){return '<div class="card kpi" style="--wash:'+x[2]+'"><div class="kpi-label">'+x[0]+'</div><div class="kpi-value">'+x[1]+'</div></div>';}).join('');
+var sorted=rows.slice().sort(function(a,b){return fbPct(b)-fbPct(a);});
+mchart('s3Chart','bar',sorted.map(function(d){return d.n+' · '+d.c;}),
+ [bds('درصد پسخوراند',sorted.map(function(d){return +fbPct(d).toFixed(2);}),C.purple)],
+ {horizontal:true,percent:true});
+document.getElementById('s3Insight').innerHTML=rows.length?
+('<strong>تحلیل:</strong> نرخ پسخوراند تجمیعی <strong>'+pct(rate)+'</strong> ('+fmt(sum.f)+' پسخوراند از '+fmt(sum.r)+' ارجاع). بالاترین نرخ: '+esc(sorted[0].n)+'. '+(c==='همه مراکز'?'در سطح شهرستان، پسخوراند از ۲۵۱ در آبان به ۲۷۶ در آذر رسیده است.':''))
+:'داده‌ای یافت نشد.';
+setTable('s3Table',['مرکز','پزشک','ارجاع','پسخوراند','درصد پسخوراند به ارجاع'],
+ sorted.map(function(d){return [d.c,d.n,fmt(d.rA),fmt(d.fA),pct(fbPct(d))];}));
+}
+
+function renderS4(){
+var c=sel();var rows=c==='همه مراکز'?D:D.filter(function(d){return d.c===c;});
+var avg=rows.length?rows.reduce(function(s,d){return s+d.load;},0)/rows.length:0;
+mchart('s4Chart','bar',rows.map(function(d){return d.n+' · '+d.c;}),
+ [bds('بار ویزیت',rows.map(function(d){return +d.load.toFixed(3);}),C.blue)],
+ {horizontal:true,targetLines:[{value:0.8,label:'حداقل ۰٫۸',color:C.orange},{value:1.2,label:'حداکثر ۱٫۲',color:C.red}]});
+var over=rows.filter(function(d){return d.load>1.2;}).length;
+var sorted=rows.slice().sort(function(a,b){return b.load-a.load;});
+var hi=sorted[0];
+document.getElementById('s4Insight').innerHTML=rows.length?
+('<strong>تحلیل:</strong> میانگین بار ویزیت '+fmt(avg,3)+' است. '+over+' پزشک بالاتر از سقف ۱٫۲ قرار دارند. بیشترین بار: '+esc(hi.n)+' با '+fmt(hi.load,3)+'.')
+:'داده‌ای یافت نشد.';
+setTable('s4Table',['مرکز','پزشک','بار ویزیت','وضعیت'],
+ sorted.map(function(d){
+  var st=d.load<0.8?'<span class="status warn">کمتر از حد</span>':d.load>1.2?'<span class="status bad">بالاتر از حد</span>':'<span class="status good">در محدوده</span>';
+  return [d.c,d.n,fmt(d.load,3),st];
+ }));
+}
+
+function renderS5(){
+var c=sel();var rows=c==='همه مراکز'?D:D.filter(function(d){return d.c===c;});
+var sum=rows.reduce(function(s,d){return {mad:s.mad+(d.mad||0),sib:s.sib+d.sib};},{mad:0,sib:0});
+var rr=sum.sib?sum.mad/sum.sib:0;
+mchart('s5Chart','bar',rows.map(function(d){return d.n+' · '+d.c;}),
+ [bds('نسبت ماد به سیب',rows.map(function(d){var x=ratio(d);return x==null?null:+x.toFixed(3);}),C.teal)],
+ {horizontal:true,targetLines:[{value:0.97,label:'۰٫۹۷',color:C.orange},{value:1,label:'هدف ۱',color:C.green},{value:1.03,label:'۱٫۰۳',color:C.red}]});
+if(c==='همه مراکز'){
+ mchart('s5Trend','bar',['آبان','آذر'],[bds('ماد',[T.madM,T.madA],C.purple),bds('سیب',[T.sibM,T.sibA],C.blue)]);
+ mchart('s5TrendR','bar',['آبان','آذر'],[bds('نسبت',[T.madM/T.sibM,T.madA/T.sibA],C.teal)],{targetLines:[{value:1,label:'هدف ۱',color:C.red}]});
+}else{kill('s5Trend');kill('s5TrendR');}
+var s5Text='<strong>تحلیل آماری:</strong> نسبت تجمیعی ماد به سیب '+fmt(rr,4)+' است. مجموع آذر: ماد '+fmt(sum.mad)+' در برابر سیب '+fmt(sum.sib)+' (اختلاف '+fmt(Math.abs(sum.sib-sum.mad))+' مورد).';
+if(c==='همه مراکز'){
+ s5Text+='<div class="note" style="background:#fde8ed;border-color:#f5c2cc;border-right-color:#dc4c64;color:#b52e4c;margin-top:15px;line-height:2;">';
+ var below=rows.filter(function(d){return ratio(d)<0.97;});
+ var above=rows.filter(function(d){return ratio(d)>1.03;});
+ s5Text+='<strong>موارد خارج از بازه قابل قبول:</strong><br><ul style="margin:8px 0 0 0;padding-right:20px;">';
+ s5Text+='<li><b>کمتر از ۰٫۹۷:</b> '+(below.length?below.map(function(d){return esc(d.n)+' ('+fmt(ratio(d),3)+')';}).join('، '):'موردی ثبت نشد')+'</li>';
+ s5Text+='<li><b>بالاتر از ۱٫۰۳:</b> '+(above.length?above.map(function(d){return esc(d.n)+' ('+fmt(ratio(d),3)+')';}).join('، '):'موردی ثبت نشد')+'</li>';
+ s5Text+='</ul></div>';
+}else{
+ var out=rows.filter(function(d){var x=ratio(d);return x<0.97||x>1.03;});
+ if(out.length>0){
+  s5Text+='<div class="note" style="background:#fff0dc;border-color:#f5dfaa;border-right-color:#e58a22;color:#98600d;margin-top:15px;line-height:2;">';
+  s5Text+='<b>هشدار مرکز:</b> در این مرکز، '+out.length+' پزشک خارج از بازه قابل قبول هستند.';
+  s5Text+='</div>';
+ }
+}
+if(c==='همه مراکز'){
+ var ratioPrev=T.madM/T.sibM, ratioNow=T.madA/T.sibA;
+ document.getElementById('s5Note').innerHTML='نسبت تجمیعی ماد به سیب از '+fmt(ratioPrev,4)+' در آبان به '+fmt(ratioNow,4)+' در آذر رسیده است. نسبت آذر خارج از بازه قابل قبول ۰٫۹۷ تا ۱٫۰۳ و پایین‌تر از حد مطلوب ۱ است.';
+}
+document.getElementById('s5Insight').innerHTML=rows.length?s5Text:'داده‌ای یافت نشد.';
+setTable('s5Table',['مرکز','پزشک','ویزیت ماد','ویزیت سیب','نسبت','اختلاف','وضعیت'],
+ rows.map(function(d){
+  var x=ratio(d);
+  var st=x==null?'<span class="status info-b">فاقد داده ماد</span>':x<0.97?'<span class="status warn">کمتر از حد</span>':x>1.03?'<span class="status bad">بالاتر از حد</span>':'<span class="status good">در محدوده</span>';
+  return [d.c,d.n,fmt(d.mad),fmt(d.sib),fmt(x,3),fmt(d.mad-d.sib),st];
+ }));
+}
+
+function renderS6(){
+var c=sel();var rows=c==='همه مراکز'?CN:CN.filter(function(x){return x.n===c;});
+if(!rows.length)return;
+var rp=function(x){return x.vA?x.rA/x.vA*100:0;};
+var ap=function(x){return x.rA?x.aA/x.rA*100:0;};
+var fp=function(x){return x.rA?x.fA/x.rA*100:0;};
+mchart('s6a','bar',rows.map(function(x){return x.n;}),[bds('درصد ارجاع',rows.map(function(x){return +rp(x).toFixed(2);}),C.blue)],{horizontal:true,percent:true,targetLines:[{value:10,label:'۱۰٪',color:C.orange},{value:15,label:'۱۵٪',color:C.red}]});
+mchart('s6b','bar',rows.map(function(x){return x.n;}),[bds('درصد نوبت',rows.map(function(x){return +ap(x).toFixed(2);}),C.teal)],{horizontal:true,percent:true,targetLines:[{value:100,label:'هدف ۱۰۰٪',color:C.red}]});
+mchart('s6c','bar',rows.map(function(x){return x.n;}),[bds('درصد پسخوراند',rows.map(function(x){return +fp(x).toFixed(2);}),C.purple)],{horizontal:true,percent:true});
+var ins='<strong>تحلیل مراکز:</strong> ';
+if(c==='همه مراکز'){
+ var b1=rows.slice().sort(function(a,b){return rp(b)-rp(a);})[0];
+ var b2=rows.slice().sort(function(a,b){return ap(b)-ap(a);})[0];
+ var b3=rows.slice().sort(function(a,b){return fp(b)-fp(a);})[0];
+ ins+='بالاترین درصد ارجاع: '+esc(b1.n)+' ('+pct(rp(b1))+'). بالاترین نرخ نوبت‌گیری: '+esc(b2.n)+' ('+pct(ap(b2))+'). بالاترین نرخ پسخوراند: '+esc(b3.n)+' ('+pct(fp(b3))+').';
+}else{
+ var x=rows[0];
+ ins+='مرکز <b>'+esc(x.n)+'</b>: درصد ارجاع '+pct(rp(x))+' (کل شهرستان '+pct(T.rA/T.vA*100)+')، نرخ نوبت‌گیری '+pct(ap(x))+' (کل شهرستان '+pct(T.aA/T.rA*100)+')، نرخ پسخوراند '+pct(fp(x))+' (کل شهرستان '+pct(T.fA/T.rA*100)+').';
+}
+document.getElementById('s6Insight').innerHTML=ins;
+setTable('s6Table',['مرکز','ویزیت','ارجاع','درصد ارجاع','نوبت','درصد نوبت','پسخوراند','درصد پسخوراند به ارجاع'],
+ rows.map(function(x){return [x.n,fmt(x.vA),fmt(x.rA),pct(rp(x)),fmt(x.aA),pct(ap(x)),fmt(x.fA),pct(fp(x))];}));
+}
+
+/* ═══ s7 — پاسخگویی با کل شهرستان ═══ */
+function renderS7(){
+var c=sel();var rows=c==='همه مراکز'?CN:CN.filter(function(x){return x.n===c;});
+if(!rows.length)return;
+
+/* اضافه کردن کل شهرستان به انتهای نمودار و جدول */
+var labels = rows.map(function(x){return x.n;});
+var dtMehr = rows.map(function(x){return x.rrM;});
+var dtAban = rows.map(function(x){return x.rrA;});
+labels.push('کل شهرستان');
+dtMehr.push(CITY_RESP.mehr);
+dtAban.push(CITY_RESP.aban);
+
+mchart('s7Chart','bar',labels,
+ [bds('آبان',dtMehr,C.gray),bds('آذر',dtAban,C.blue)],
+ {horizontal:true,percent:true});
+
+var diffs=rows.map(function(x){return {n:x.n,d:x.rrA-x.rrM,m:x.rrA,s:x.rrM};}).sort(function(a,b){return b.d-a.d;});
+var up=diffs.filter(function(x){return x.d>0;}).length;
+var dn=diffs.filter(function(x){return x.d<0;}).length;
+var cityDiff=CITY_RESP.aban-CITY_RESP.mehr;
+
+var ins='<strong>تحلیل:</strong> ';
+if(c==='همه مراکز'){
+ ins+= up+' مرکز ارتقا و '+dn+' مرکز کاهش داشته‌اند. ';
+ ins+='<b>کل شهرستان</b> از '+pct(CITY_RESP.mehr)+' (آبان) به '+pct(CITY_RESP.aban)+' (آذر) رسیده — تغییر '+sgn(cityDiff)+fmt(cityDiff,2)+' واحد درصد. ';
+ ins+='بیشترین افزایش: '+esc(diffs[0].n)+' ('+sgn(diffs[0].d)+fmt(diffs[0].d,2)+' واحد). بیشترین کاهش: '+esc(diffs[diffs.length-1].n)+' ('+fmt(diffs[diffs.length-1].d,2)+' واحد).';
+}else{
+ var x=rows[0];
+ ins+= 'مرکز <b>'+esc(x.n)+'</b> در آبان '+pct(x.rrM)+' بوده و در آذر به '+pct(x.rrA)+' رسیده (تغییر '+sgn(x.rrA-x.rrM)+fmt(x.rrA-x.rrM,2)+' واحد درصد). ';
+ ins+= 'کل شهرستان نیز از '+pct(CITY_RESP.mehr)+' به '+pct(CITY_RESP.aban)+' رسیده (تغییر '+sgn(cityDiff)+fmt(cityDiff,2)+' واحد).';
+}
+document.getElementById('s7Insight').innerHTML=ins;
+
+/* جدول — کل شهرستان به آخر اضافه می‌شود */
+var tableRows=rows.map(function(x){
+ var d=x.rrA-x.rrM;
+ return [x.n,pct(x.rrM),pct(x.rrA),sgn(d)+fmt(d,2)];
+});
+tableRows.push(['کل شهرستان',pct(CITY_RESP.mehr),pct(CITY_RESP.aban),sgn(cityDiff)+fmt(cityDiff,2)]);
+setTable('s7Table',['مرکز','آبان','آذر','تغییر'],tableRows);
+}
+
+function renderS8(){
+var c=sel();if(c!=='همه مراکز')return;
+var sorted=SP.slice().sort(function(a,b){return b.a-a.a;});
+mchart('s8a','bar',sorted.map(function(x){return x.n;}),[bds('تعداد نوبت',sorted.map(function(x){return x.a;}),C.blue)],{horizontal:true});
+var w=sorted.map(function(x){return {n:x.n,a:x.a,f:x.f,p:x.a?x.f/x.a*100:null};});
+mchart('s8b','bar',w.map(function(x){return x.n;}),
+ [bds('درصد پسخوراند',w.map(function(x){return x.p===null?null:+x.p.toFixed(2);}),C.purple)],
+ {horizontal:true,percent:true});
+var ta=SP.reduce(function(s,x){return s+x.a;},0);
+var tf=SP.reduce(function(s,x){return s+x.f;},0);
+var rate=ta?tf/ta*100:0;
+var bl=SP.filter(function(x){return x.a===0&&x.f>0;});
+document.getElementById('s8Insight').innerHTML=
+('<strong>تحلیل تخصص‌ها:</strong> مجموع نوبت '+fmt(ta)+' و پسخوراند '+fmt(tf)+' — نرخ تجمیعی '+pct(rate)+'. '+bl.length+' تخصص بدون نوبت این ماه اما با پسخوراند ثبت‌شده ('+bl.map(function(b){return esc(b.n);}).join('، ')+') — نشانه خطا نیستند. اختلاف مجموع پسخوراند تخصص‌ها ('+fmt(tf)+') با کل شهرستان ('+fmt(T.fA)+') برابر '+fmt(T.fA-tf)+' مورد است؛ فایل منبع علت اختلاف را توضیح نداده است.');
+setTable('s8Table',['تخصص','نوبت','پسخوراند','درصد پسخوراند','توضیح'],
+ w.map(function(x){
+  return [x.n,fmt(x.a),fmt(x.f),x.p===null?'—':pct(x.p),x.a===0&&x.f>0?'<span class="status info-b">نوبت صفر، پسخوراند ثبت‌شده</span>':''];
+ }));
+}
+
+function applyFilter(){
+var c=sel();var isAll=(c==='همه مراکز');
+document.getElementById('s8').style.display=isAll?'block':'none';
+document.getElementById('s5TrendWrap').style.display=isAll?'grid':'none';
+document.getElementById('s5Note').style.display=isAll?'block':'none';
+renderOverview();renderS1();renderS2();renderS3();renderS4();renderS5();renderS6();renderS7();renderS8();
+}
+
+function downloadCSV(){
+var c=sel();var rows=c==='همه مراکز'?D:D.filter(function(d){return d.c===c;});
+var lines=[['مرکز','پزشک','ویزیت سیب آذر','ارجاع آذر','ارجاع آبان','درصد ارجاع آذر','نوبت آذر','درصد نوبت‌گیری','پسخوراند آذر','درصد پسخوراند','بار ویزیت','ویزیت ماد','ویزیت سیب','نسبت ماد/سیب']];
+rows.forEach(function(d){
+ lines.push([d.c,d.n,d.vA,d.rA,d.rM,refPct(d).toFixed(2),d.aA,apptPct(d).toFixed(2),d.fA,fbPct(d).toFixed(2),d.load.toFixed(3),d.mad,d.sib,ratio(d).toFixed(4)]);
+});
+var csv='\uFEFF'+lines.map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
+var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='داده_ارجاع_آذر_'+c+'.csv';a.click();URL.revokeObjectURL(a.href);
+}
+
+function fillCenters(){
+var s=document.getElementById('centerFilter');var seen={};
+D.forEach(function(d){if(d.c!=='نامشخص در فایل'&&!seen[d.c]){seen[d.c]=1;s.add(new Option(d.c,d.c));}});
+}
+
+fillCenters();applyFilter();
+document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){
+ document.querySelectorAll('.nav a').forEach(function(n){n.classList.remove('active');});
+ a.classList.add('active');
+});});
+</script>
+</body>
+</html>
